@@ -1,0 +1,44 @@
+---
+/** Individual product pages. A page is generated for each product that has a `detail` block. */
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import EnquiryCTA from '@/components/common/EnquiryCTA.astro';
+import PageHero from '@/components/common/PageHero.astro';
+import ProductDetails from '@/components/products/ProductDetails.astro';
+import { getCategory, products, type Product } from '@/data/products';
+
+export const getStaticPaths = (() =>
+  products
+    .filter((product) => product.detail)
+    .map((product) => ({
+      params: { slug: product.slug },
+      props: { product },
+    }))) satisfies GetStaticPaths;
+
+interface Props {
+  product: Product;
+}
+const { product } = Astro.props;
+const category = getCategory(product.category);
+---
+
+<BaseLayout
+  title={product.type ? `${product.name} ${product.type}` : product.name}
+  description={product.detail!.intro}
+>
+  <PageHero
+    title={product.name}
+    intro={product.detail!.intro}
+    crumbs={[
+      { label: 'Products', path: '/products' },
+      { label: category.name, path: `/products/${category.slug}` },
+      { label: product.name },
+    ]}
+  />
+  <ProductDetails product={product} />
+  <EnquiryCTA
+    title={`Need ${product.name} for your formulation?`}
+    category={product.category}
+    product={product.name}
+  />
+</BaseLayout>

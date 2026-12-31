@@ -1,0 +1,101 @@
+---
+import Photo from '@/components/common/Photo.astro';
+import SectionHeading from '@/components/common/SectionHeading.astro';
+import Button from '@/components/common/Button.astro';
+import { industries } from '@/data/industries';
+import { href } from '@/utils/url';
+---
+
+<section class="section overflow-hidden">
+  <div class="container-site">
+    <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+      <SectionHeading eyebrow="Industries We Serve" title="Serving Key Industries" />
+      <Button href={href('/industries')} variant="outline">
+        View Industries
+      </Button>
+    </div>
+
+    <ul class="mt-10 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:mt-12 lg:grid-cols-6 lg:gap-3.5 lg:px-5">
+      {industries.map((industry) => (
+        <li class="slant tile">
+          <div class="slant-media tile-media">
+            <Photo
+              src={industry.image}
+              alt=""
+              sizes="(min-width: 64rem) 300px, (min-width: 48rem) 40vw, 60vw"
+              widths={[320, 520, 760]}
+              class="photo-cover tile-img"
+            />
+          </div>
+          <a href={href(`/industries/#${industry.slug}`)} class="tile-link">
+            <span class="tile-label">{industry.name}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .tile {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    background: var(--color-navy);
+  }
+  @media (min-width: 64rem) {
+    .tile {
+      aspect-ratio: auto;
+      height: 21rem;
+    }
+    .tile > .tile-media {
+      inset-inline: -22%;
+    }
+  }
+  .tile::after {
+    content: '';
+    position: absolute;
+    inset: 35% 0 0;
+    background: linear-gradient(to top, rgb(6 31 59 / 0.94) 12%, transparent);
+    pointer-events: none;
+  }
+  .tile-link {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    padding: 1.25rem;
+    border-radius: var(--radius-lg);
+  }
+  .tile-link:focus-visible {
+    outline-offset: -5px;
+    border-radius: var(--radius-lg);
+  }
+  .tile-label {
+    transform: skewX(var(--lean));
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: #fff;
+  }
+  .tile-label::after {
+    content: '';
+    display: block;
+    width: 1.75rem;
+    height: 3px;
+    margin-top: 0.625rem;
+    background: var(--color-accent);
+    transition: width 0.3s var(--ease-out-soft);
+  }
+  .tile:hover .tile-label::after {
+    width: 3.5rem;
+  }
+  .tile :global(.tile-img) {
+    transition: transform 0.6s var(--ease-out-soft);
+  }
+  .tile:hover :global(.tile-img) {
+    transform: scale(1.06);
+  }
+</style>

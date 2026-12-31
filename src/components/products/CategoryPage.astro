@@ -1,0 +1,33 @@
+---
+/** Shared template behind the three category pages. */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CategoryLinks from './CategoryLinks.astro';
+import EnquiryCTA from '@/components/common/EnquiryCTA.astro';
+import PageHero from '@/components/common/PageHero.astro';
+import ProductGrid from './ProductGrid.astro';
+import { getCategory, productsIn, type CategorySlug } from '@/data/products';
+
+interface Props {
+  slug: CategorySlug;
+}
+const category = getCategory(Astro.props.slug);
+---
+
+<BaseLayout title={category.name} description={category.intro}>
+  <PageHero
+    title={category.name}
+    intro={category.intro}
+    image={category.image}
+    imageAlt={category.imageAlt}
+    crumbs={[{ label: 'Products', path: '/products' }, { label: category.name }]}
+  >
+    <p class="mt-6 max-w-xl border-l-[3px] border-accent pl-4 text-white/85">{category.supply}</p>
+  </PageHero>
+  <section class="section">
+    <div class="container-site">
+      <ProductGrid title={category.name} products={productsIn(category.slug)} />
+      <CategoryLinks current={category.slug} />
+    </div>
+  </section>
+  <EnquiryCTA category={category.slug} />
+</BaseLayout>

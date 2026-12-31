@@ -1,0 +1,82 @@
+---
+import { Mail, MapPin, Phone } from '@lucide/astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/common/PageHero.astro';
+import EnquiryForm from '@/components/contact/EnquiryForm.astro';
+import { company } from '@/data/company';
+
+const { address } = company;
+---
+
+<BaseLayout
+  title="Contact Us"
+  description="Contact Candor Auto Technologies in Chennai for product details, technical support or a quotation. Phone, email, address and product enquiry form."
+>
+  <PageHero
+    title="Contact Us"
+    intro="Tell us which product or grade you need and how you plan to use it."
+    crumbs={[{ label: 'Contact Us' }]}
+  />
+
+  <section class="section">
+    <div class="container-site grid gap-14 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
+      <div>
+        <h2 class="text-title">Reach us directly</h2>
+        <ul class="mt-8 grid gap-7">
+          <li class="flex gap-4">
+            <Phone size={24} aria-hidden="true" class="mt-0.5 shrink-0 text-primary" />
+            <div>
+              <h3 class="text-base">Phone</h3>
+              <a href={company.phone.href} class="contact-link">
+                {company.phone.display}
+              </a>
+            </div>
+          </li>
+          <li class="flex gap-4">
+            <Mail size={24} aria-hidden="true" class="mt-0.5 shrink-0 text-primary" />
+            <div>
+              <h3 class="text-base">Email</h3>
+              <a href={`mailto:${company.email}`} class="contact-link">
+                {company.email}
+              </a>
+            </div>
+          </li>
+          <li class="flex gap-4">
+            <MapPin size={24} aria-hidden="true" class="mt-0.5 shrink-0 text-primary" />
+            <div>
+              <h3 class="text-base">Office address</h3>
+              <address class="mt-1 text-lead text-muted not-italic">
+                {company.name}
+                <br />
+                {address.lines.map((line) => (
+                  <Fragment>
+                    {line}
+                    <br />
+                  </Fragment>
+                ))}
+                {address.city} - {address.postalCode},<br />
+                {address.region}, {address.country}.
+              </address>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <EnquiryForm />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-link {
+    display: inline-block;
+    margin-top: 0.125rem;
+    font-size: var(--text-lead);
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-decoration-color: rgb(8 100 168 / 0.3);
+    text-underline-offset: 0.25em;
+  }
+  .contact-link:hover {
+    text-decoration-color: currentColor;
+  }
+</style>

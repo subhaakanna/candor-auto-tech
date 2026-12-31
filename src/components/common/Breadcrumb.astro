@@ -1,0 +1,43 @@
+---
+import { ChevronRight } from '@lucide/astro';
+import { href } from '@/utils/url';
+
+interface Props {
+  items: { label: string; path?: string }[];
+}
+const items = [{ label: 'Home', path: '/' }, ...Astro.props.items];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((item, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: item.label,
+    ...(item.path && { item: new URL(href(item.path), Astro.site).href }),
+  })),
+};
+---
+
+<nav aria-label="Breadcrumb">
+  <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-base text-white/75">
+    {items.map((item, i) => (
+      <li class="flex items-center gap-2">
+        {i > 0 && <ChevronRight size={15} aria-hidden="true" class="text-white/50" />}
+        {item.path ? (
+          <a
+            href={href(item.path)}
+            class="py-1 underline-offset-4 hover:text-white hover:underline"
+          >
+            {item.label}
+          </a>
+        ) : (
+          <span aria-current="page" class="text-white">
+            {item.label}
+          </span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>
+<script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />

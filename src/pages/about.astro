@@ -1,0 +1,126 @@
+---
+import heroImage from '@/assets/images/facilities/processing-plant.jpg';
+import networkImage from '@/assets/images/facilities/warehouse-sacks.jpg';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import EnquiryCTA from '@/components/common/EnquiryCTA.astro';
+import PageHero from '@/components/common/PageHero.astro';
+import Photo from '@/components/common/Photo.astro';
+import SectionHeading from '@/components/common/SectionHeading.astro';
+import SupplyRoutes from '@/components/common/SupplyRoutes.astro';
+import { associatedFacilities, leadership, strengths, visionMission } from '@/data/company';
+---
+
+<BaseLayout
+  title="About Us"
+  description="Candor Auto Technologies is a Chennai-based trading and distribution company for industrial minerals, specialty products, pigments and additives."
+>
+  <PageHero
+    title="About Candor Auto Technologies"
+    intro="A trading and distribution company for industrial minerals, specialty products, pigments and additives."
+    image={heroImage}
+    imageAlt="Mineral processing plant with silos beside a river"
+    crumbs={[{ label: 'About Us' }]}
+  />
+
+  <section class="section">
+    <div class="container-site grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
+      <SectionHeading title="Industrial materials from one point of contact" />
+      <div class="grid gap-5 text-lead text-muted">
+        <p>
+          Candor supplies industrial additives, minerals and extenders to the paint, plastic,
+          rubber, ink, pigment, epoxy insulator, construction chemical, and adhesive and sealant
+          industries.
+        </p>
+        <p>
+          Our range is organised into three categories: industrial minerals, specialty products, and
+          pigments and additives. We help customers find a suitable grade, answer technical
+          questions and arrange supply.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-navy text-white" aria-labelledby="experience-title">
+    <div class="container-site grid gap-8 py-16 lg:grid-cols-[1fr_1.9fr] lg:gap-20 lg:py-20">
+      <h2 id="experience-title" class="text-title text-white">
+        Business experience
+      </h2>
+      <figure>
+        <blockquote>
+          <p class="font-heading text-subtitle leading-snug font-semibold">
+            {leadership.statement}
+          </p>
+        </blockquote>
+        <figcaption class="mt-5 text-white/75">Source: {leadership.source}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section overflow-hidden">
+    <div class="container-site grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-20">
+      <div>
+        <SectionHeading
+          title="Manufacturing associations and supply network"
+          text="Candor is not a manufacturer. We bring products to market through two routes."
+        />
+        <SupplyRoutes class="mt-8" />
+        <div class="mt-10 border-t border-line pt-7">
+          <h3 class="text-lg">Where our associated companies manufacture</h3>
+          <ul class="mt-4 grid gap-5 sm:grid-cols-2 sm:gap-8">
+            {associatedFacilities.map((facility) => (
+              <li>
+                <p class="font-semibold">{facility.place}</p>
+                <p class="text-muted">{facility.site}</p>
+              </li>
+            ))}
+          </ul>
+          <p class="mt-5 text-muted">
+            These units, and the R&D facility that supports them, belong to our associated
+            companies.
+          </p>
+        </div>
+      </div>
+      <figure>
+        <div class="relative h-72 sm:h-96 lg:mx-6 lg:h-[30rem]">
+          <div class="slant absolute inset-0">
+            <div class="slant-media">
+              <Photo
+                src={networkImage}
+                alt="Palletised white sacks stacked in a warehouse"
+                sizes="(min-width: 64rem) 640px, 100vw"
+              />
+            </div>
+          </div>
+        </div>
+        <figcaption class="mt-4 text-base text-muted lg:text-center">
+          Illustrative photograph, not a Candor or associated-company facility.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section bg-mist">
+    <div class="container-site grid gap-10 lg:grid-cols-[1fr_1.9fr] lg:gap-20">
+      <SectionHeading title="What customers rely on us for" />
+      <dl class="grid gap-x-12 gap-y-9 sm:grid-cols-2">
+        {strengths.map((item) => (
+          <div>
+            <dt class="font-heading text-lg leading-snug font-bold text-navy">{item.title}</dt>
+            <dd class="mt-2 text-muted">{item.text}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  {visionMission && (
+    <section class="section">
+      <div class="container-site grid gap-12 md:grid-cols-2 lg:gap-20">
+        <SectionHeading title="Our vision" text={visionMission.vision} />
+        <SectionHeading title="Our mission" text={visionMission.mission} />
+      </div>
+    </section>
+  )}
+
+  <EnquiryCTA />
+</BaseLayout>

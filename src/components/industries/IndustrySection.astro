@@ -1,0 +1,85 @@
+---
+import { Mail } from '@lucide/astro';
+import Photo from '@/components/common/Photo.astro';
+import type { Industry } from '@/data/industries';
+import { categories, productPath, productsFor } from '@/data/products';
+import { enquiryHref, href } from '@/utils/url';
+
+interface Props {
+  industry: Industry;
+}
+const { industry } = Astro.props;
+
+const related = productsFor(industry.slug);
+const groups = categories
+  .map((category) => ({
+    category,
+    items: related.filter((product) => product.category === category.slug),
+  }))
+  .filter((group) => group.items.length > 0);
+---
+
+<section
+  id={industry.slug}
+  aria-labelledby={`${industry.slug}-title`}
+  class="grid gap-8 lg:grid-cols-[1fr_1.3fr] lg:gap-16"
+>
+  <div class="relative h-64 sm:h-80 lg:mx-6 lg:h-auto lg:max-h-[27rem] lg:min-h-[23rem]">
+    <div class="slant absolute inset-0">
+      <div class="slant-media">
+        <Photo
+          src={industry.image}
+          alt={industry.imageAlt}
+          sizes="(min-width: 64rem) 600px, 100vw"
+        />
+      </div>
+    </div>
+  </div>
+  <div class="lg:py-3">
+    <h2 id={`${industry.slug}-title`} class="text-title">
+      {industry.name}
+    </h2>
+    <p class="mt-3 max-w-2xl text-lead text-muted">{industry.intro}</p>
+
+    <h3 class="mt-7 text-lg">Related products</h3>
+    <dl class="mt-3 border-t border-line">
+      {groups.map(({ category, items }) => (
+        <div class="grid gap-x-8 gap-y-1 border-b border-line py-3.5 sm:grid-cols-[12rem_1fr]">
+          <dt class="text-muted">{category.name}</dt>
+          <dd>
+            <ul class="related">
+              {items.map((product) => (
+                <li>
+                  <a href={href(productPath(product))}>{product.name}</a>
+                </li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+      ))}
+    </dl>
+
+    <a href={enquiryHref({ industry: industry.name })} class="text-link mt-6 py-1">
+      <Mail size={17} stroke-width={2.2} aria-hidden="true" />
+      Enquire about products for {industry.name.toLowerCase()}
+    </a>
+  </div>
+</section>
+
+<style>
+  .related {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem 1.5rem;
+  }
+  .related a {
+    font-weight: 600;
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-decoration-color: rgb(8 100 168 / 0.3);
+    text-underline-offset: 0.25em;
+  }
+  .related a:hover {
+    text-decoration-color: currentColor;
+  }
+</style>

@@ -1,0 +1,87 @@
+---
+import '@/styles/global.css';
+import { Font } from 'astro:assets';
+import Footer from '@/components/common/Footer.astro';
+import Header from '@/components/common/Header.astro';
+import { company } from '@/data/company';
+import { href } from '@/utils/url';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+}
+const { title, description, noindex = false } = Astro.props;
+
+const fullTitle = title.includes(company.name) ? title : `${title} | ${company.name}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const socialImage = new URL(href('/og-image.jpg'), Astro.site).href;
+
+const organisation = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: company.name,
+  description: company.description,
+  url: new URL(href('/'), Astro.site).href,
+  logo: new URL(href('/favicon-192.png'), Astro.site).href,
+  email: company.email,
+  telephone: company.phone.display,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: company.address.lines.join(' ').replace(/,$/, ''),
+    addressLocality: company.address.city,
+    postalCode: company.address.postalCode,
+    addressRegion: company.address.region,
+    addressCountry: 'IN',
+  },
+};
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={company.name} />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Candor Auto Technologies logo beside white, blue, yellow and red powders"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <meta name="theme-color" content="#092b50" />
+    <link rel="icon" type="image/png" sizes="48x48" href={href('/favicon-48.png')} />
+    <link rel="icon" type="image/png" sizes="192x192" href={href('/favicon-192.png')} />
+    <link rel="apple-touch-icon" href={href('/apple-touch-icon.png')} />
+    <link rel="sitemap" href={href('/sitemap-index.xml')} />
+
+    <Font cssVariable="--font-manrope" preload />
+    <Font cssVariable="--font-source-sans" preload />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(organisation)} />
+  </head>
+  <body>
+    <a
+      href="#main"
+      class="sr-only z-[60] rounded-md bg-navy px-5 py-3 font-bold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+    >
+      Skip to main content
+    </a>
+    <Header />
+    <main id="main" tabindex="-1" class="outline-none">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

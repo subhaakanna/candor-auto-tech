@@ -1,0 +1,30 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import { categories, type CategorySlug } from '@/data/products';
+import { href } from '@/utils/url';
+
+interface Props {
+  current: CategorySlug;
+}
+const others = categories.filter((c) => c.slug !== Astro.props.current);
+---
+
+<nav aria-label="Other product categories" class="mt-16 grid gap-4 md:grid-cols-2 md:gap-6">
+  {others.map((category) => (
+    <a
+      href={href(`/products/${category.slug}`)}
+      class="group flex items-center justify-between gap-6 rounded-lg bg-mist px-7 py-6 transition-colors duration-200 hover:bg-sky"
+    >
+      <span>
+        <span class="block font-heading text-lg font-bold text-navy">{category.name}</span>
+        <span class="mt-1 block text-muted">{category.menuText}</span>
+      </span>
+      <ArrowRight
+        size={22}
+        stroke-width={2.4}
+        aria-hidden="true"
+        class="shrink-0 text-primary transition-transform duration-200 group-hover:translate-x-1"
+      />
+    </a>
+  ))}
+</nav>

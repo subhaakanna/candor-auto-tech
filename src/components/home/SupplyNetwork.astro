@@ -1,0 +1,42 @@
+---
+import warehouseImage from '@/assets/images/facilities/warehouse-sacks.jpg';
+import Photo from '@/components/common/Photo.astro';
+import SectionHeading from '@/components/common/SectionHeading.astro';
+import SupplyRoutes from '@/components/common/SupplyRoutes.astro';
+---
+
+<section class="section overflow-hidden bg-mist">
+  <div class="container-site grid gap-12 lg:grid-cols-[1fr_0.95fr] lg:items-center lg:gap-20">
+    <div>
+      <SectionHeading
+        title="Strong Manufacturing Associations. Wider Supply Network."
+        text="Through established manufacturing associations and a wider supplier network, Candor supports customers with a diverse range of industrial products and dependable sourcing."
+      />
+      <SupplyRoutes class="mt-9" />
+    </div>
+    <div class="relative h-72 sm:h-96 lg:h-[31rem]">
+      <div class="slant photo">
+        <div class="slant-media">
+          <Photo
+            src={warehouseImage}
+            alt="Palletised white sacks stacked four high in a warehouse"
+            sizes="(min-width: 64rem) 50vw, 100vw"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .photo {
+    position: absolute;
+    inset: 0;
+  }
+  @media (min-width: 64rem) {
+    /* Runs off the right edge, mirroring the About photo on the left. */
+    .photo {
+      right: calc((100vw - min(100vw, 85rem)) / -2 - 6rem);
+    }
+  }
+</style>

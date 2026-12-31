@@ -1,0 +1,64 @@
+---
+/** Banner for every inner page: navy field, slanted photograph, breadcrumb and title. */
+import type { ImageMetadata } from 'astro';
+import Breadcrumb from './Breadcrumb.astro';
+import Photo from './Photo.astro';
+
+interface Props {
+  title: string;
+  intro?: string;
+  crumbs: { label: string; path?: string }[];
+  image?: ImageMetadata;
+  imageAlt?: string;
+}
+const { title, intro, crumbs, image, imageAlt = '' } = Astro.props;
+---
+
+<section class="relative isolate overflow-hidden bg-navy">
+  {image && (
+    <div class="relative h-52 sm:h-64 lg:absolute lg:inset-y-0 lg:right-0 lg:-z-10 lg:h-auto lg:w-[46%]">
+      <div class="banner-plane absolute inset-y-0 right-0 left-0 bg-primary" aria-hidden="true" />
+      <div class="banner-photo absolute inset-0">
+        <Photo src={image} alt={imageAlt} sizes="(min-width: 64rem) 46vw, 100vw" priority />
+      </div>
+    </div>
+  )}
+  {!image && <div class="plain-plane" aria-hidden="true" />}
+  <div class="container-site">
+    <div
+      class:list={[
+        'py-10 lg:flex lg:flex-col lg:justify-center lg:py-14',
+        image ? 'lg:min-h-[23rem] lg:w-[54%] lg:pr-10' : 'max-w-3xl lg:min-h-[19rem]',
+      ]}
+    >
+      <Breadcrumb items={crumbs} />
+      <h1 class="mt-5 text-[clamp(2.125rem,1.5rem+2.4vw,3.25rem)] leading-[1.1] text-white">
+        {title}
+      </h1>
+      {intro && <p class="mt-5 max-w-xl text-lead text-white/85">{intro}</p>}
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  .plain-plane {
+    display: none;
+  }
+  @media (min-width: 64rem) {
+    .plain-plane {
+      display: block;
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--color-primary);
+      clip-path: polygon(78% 0, 100% 0, 100% 100%, 72% 100%);
+    }
+    .banner-plane {
+      clip-path: polygon(15% 0, 24% 0, 9% 100%, 0 100%);
+    }
+    .banner-photo {
+      clip-path: polygon(calc(24% - 1px) 0, 100% 0, 100% 100%, calc(9% - 1px) 100%);
+    }
+  }
+</style>

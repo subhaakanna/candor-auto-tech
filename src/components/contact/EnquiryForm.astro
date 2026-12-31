@@ -1,0 +1,194 @@
+---
+/**
+ * Enquiry form. The site has no backend: submitting opens the visitor's own email app
+ * with the enquiry filled in. Delivery lives in src/scripts/enquiry-transport.ts, so a
+ * service such as Formspree can replace it without touching this form.
+ */
+import { company } from '@/data/company';
+import { categories, products } from '@/data/products';
+---
+
+<div id="enquiry" class="rounded-lg bg-mist p-6 sm:p-9 lg:p-11">
+  <h2 class="text-title">Send a product enquiry</h2>
+  <p class="mt-3 text-muted">
+    This form opens your email app with the enquiry filled in, ready for you to send. Fields marked
+    <span class="font-bold text-[#b3261e]" aria-hidden="true">
+      *
+    </span>
+    <span class="sr-only">with an asterisk</span> are required.
+  </p>
+
+  {/* The action keeps the form usable without JavaScript. */}
+  <form
+    class="mt-8 grid gap-x-6 gap-y-5 sm:grid-cols-2"
+    action={`mailto:${company.email}?subject=Product%20enquiry`}
+    method="post"
+    enctype="text/plain"
+    data-enquiry-form
+    data-recipient={company.email}
+  >
+    <div>
+      <label for="name">
+        Name{' '}
+        <span class="req" aria-hidden="true">
+          *
+        </span>
+      </label>
+      <input
+        class="field"
+        id="name"
+        name="name"
+        type="text"
+        autocomplete="name"
+        maxlength="100"
+        required
+        aria-describedby="name-error"
+        data-required-message="Enter your name."
+      />
+      <p class="error" id="name-error"></p>
+    </div>
+    <div>
+      <label for="company">Company name</label>
+      <input
+        class="field"
+        id="company"
+        name="company"
+        type="text"
+        autocomplete="organization"
+        maxlength="120"
+      />
+    </div>
+    <div>
+      <label for="email">
+        Email{' '}
+        <span class="req" aria-hidden="true">
+          *
+        </span>
+      </label>
+      <input
+        class="field"
+        id="email"
+        name="email"
+        type="email"
+        autocomplete="email"
+        maxlength="150"
+        required
+        aria-describedby="email-error"
+        data-required-message="Enter your email address."
+        data-invalid-message="Enter a full email address, such as name@company.com."
+      />
+      <p class="error" id="email-error"></p>
+    </div>
+    <div>
+      <label for="phone">Phone</label>
+      <input
+        class="field"
+        id="phone"
+        name="phone"
+        type="tel"
+        autocomplete="tel"
+        maxlength="25"
+        pattern="[0-9+\-\s\(\)]{7,25}"
+        aria-describedby="phone-error"
+        data-invalid-message="Enter a phone number using digits, spaces, + or -."
+      />
+      <p class="error" id="phone-error"></p>
+    </div>
+    <div>
+      <label for="category">Product category</label>
+      <select class="field" id="category" name="category">
+        <option value="">Not sure yet</option>
+        {categories.map((category) => (
+          <option value={category.slug}>{category.name}</option>
+        ))}
+      </select>
+    </div>
+    <div>
+      <label for="product">Product name</label>
+      <input
+        class="field"
+        id="product"
+        name="product"
+        type="text"
+        list="product-options"
+        maxlength="120"
+        placeholder="Start typing a product or grade"
+        autocomplete="off"
+      />
+      <datalist id="product-options">
+        {products.map((product) => (
+          <option value={product.name} data-category={product.category} />
+        ))}
+      </datalist>
+    </div>
+    <div class="sm:col-span-2">
+      <label for="message">
+        Message{' '}
+        <span class="req" aria-hidden="true">
+          *
+        </span>
+      </label>
+      <textarea
+        class="field min-h-36 resize-y"
+        id="message"
+        name="message"
+        rows="5"
+        maxlength="1200"
+        required
+        aria-describedby="message-error"
+        data-required-message="Tell us what you need, such as grade, quantity or application."
+      ></textarea>
+      <p class="error" id="message-error"></p>
+    </div>
+    <div class="sm:col-span-2">
+      <button
+        type="submit"
+        class="inline-flex min-h-12 w-full items-center justify-center rounded-md bg-accent px-8 py-3.5 font-heading font-bold text-navy-deep transition-colors duration-200 hover:bg-accent-light sm:w-auto"
+      >
+        Open enquiry in email
+      </button>
+    </div>
+  </form>
+
+  <div role="status" aria-live="polite" class="mt-6" data-enquiry-status></div>
+  <template data-enquiry-result>
+    <div class="rounded-md border-l-4 border-accent bg-white p-5">
+      <p class="font-heading font-bold text-navy">Now press send in your email app</p>
+      <p class="mt-1.5">
+        Your email app should have opened with this enquiry filled in. It reaches us only once you
+        send it from there. If nothing opened, copy the enquiry and email it to
+        <a href={`mailto:${company.email}`} class="font-semibold text-primary underline">
+          {company.email}
+        </a>
+        .
+      </p>
+      <button type="button" class="text-link mt-3 py-1" data-copy>
+        Copy enquiry text
+      </button>
+    </div>
+  </template>
+</div>
+
+<style>
+  label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+  }
+  .req {
+    color: #b3261e;
+  }
+  .error {
+    margin-top: 0.375rem;
+    font-size: 1rem;
+    color: #b3261e;
+  }
+  .error:empty {
+    display: none;
+  }
+</style>
+
+<script>
+  import { initContactForm } from '@/scripts/contact-form';
+  initContactForm();
+</script>

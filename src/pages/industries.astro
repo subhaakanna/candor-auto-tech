@@ -1,0 +1,29 @@
+---
+import heroImage from '@/assets/images/facilities/warehouse-racking.jpg';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import EnquiryCTA from '@/components/common/EnquiryCTA.astro';
+import PageHero from '@/components/common/PageHero.astro';
+import IndustrySection from '@/components/industries/IndustrySection.astro';
+import { industries } from '@/data/industries';
+---
+
+<BaseLayout
+  title="Industries"
+  description="Industrial minerals, pigments and additives for paints and coatings, plastics, rubber, inks, construction and other industrial uses, with related products for each."
+>
+  <PageHero
+    title="Industries We Serve"
+    intro="The sectors our products are used in, with the catalogue grades listed for each."
+    image={heroImage}
+    imageAlt="Tall warehouse racking filled with wrapped pallets"
+    crumbs={[{ label: 'Industries' }]}
+  />
+  <div class="section">
+    <div class="container-site grid gap-20 lg:gap-28">
+      {industries.map((industry) => (
+        <IndustrySection industry={industry} />
+      ))}
+    </div>
+  </div>
+  <EnquiryCTA />
+</BaseLayout>

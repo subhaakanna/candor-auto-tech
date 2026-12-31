@@ -1,0 +1,105 @@
+---
+import { Image } from 'astro:assets';
+import { Mail, MapPin, Phone } from '@lucide/astro';
+import logo from '@/assets/images/branding/candor-logo.png';
+import { company } from '@/data/company';
+import { navigation } from '@/data/navigation';
+import { categories } from '@/data/products';
+import { href } from '@/utils/url';
+
+const { address } = company;
+---
+
+{/* Light background so the logo is shown in its own colours, without a plate behind it. */}
+<footer class="bg-mist">
+  <div class="container-site grid gap-x-10 gap-y-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.5fr_0.8fr_1.1fr_1.5fr]">
+    <div class="sm:col-span-2 lg:col-span-1">
+      <Image
+        src={logo}
+        alt={company.name}
+        widths={[220, 440, 660]}
+        sizes="220px"
+        quality={90}
+        class="h-14 w-auto"
+      />
+      <p class="mt-5 max-w-xs text-muted">{company.description}</p>
+    </div>
+
+    <nav aria-label="Quick links">
+      <h2 class="text-base">Quick Links</h2>
+      <ul class="mt-4">
+        {navigation.map((item) => (
+          <li>
+            <a href={href(item.path)} class="footer-link">
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <nav aria-label="Product categories">
+      <h2 class="text-base">Products</h2>
+      <ul class="mt-4">
+        {categories.map((category) => (
+          <li>
+            <a href={href(`/products/${category.slug}`)} class="footer-link">
+              {category.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="text-base">Contact</h2>
+      <ul class="mt-5 grid gap-4 text-muted">
+        <li class="flex gap-3">
+          <MapPin size={20} aria-hidden="true" class="mt-1 shrink-0 text-primary" />
+          <address class="not-italic">
+            {address.lines.map((line) => (
+              <Fragment>
+                {line}
+                <br />
+              </Fragment>
+            ))}
+            {address.city} - {address.postalCode},<br />
+            {address.region}, {address.country}.
+          </address>
+        </li>
+        <li class="flex gap-3">
+          <Phone size={20} aria-hidden="true" class="mt-1 shrink-0 text-primary" />
+          <a href={company.phone.href} class="hover:text-primary hover:underline">
+            {company.phone.display}
+          </a>
+        </li>
+        <li class="flex gap-3">
+          <Mail size={20} aria-hidden="true" class="mt-1 shrink-0 text-primary" />
+          <a href={`mailto:${company.email}`} class="hover:text-primary hover:underline">
+            {company.email}
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-line">
+    <p class="container-site py-6 text-base text-muted">
+      © {new Date().getFullYear()}
+      {company.name}. All rights reserved.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .footer-link {
+    display: inline-block;
+    padding-block: 0.375rem;
+    color: var(--color-muted);
+  }
+  .footer-link:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+</style>

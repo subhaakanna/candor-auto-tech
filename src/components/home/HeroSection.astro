@@ -1,0 +1,111 @@
+---
+import heroImage from '@/assets/images/hero/pigment-powders-wide.jpg';
+import Button from '@/components/common/Button.astro';
+import Photo from '@/components/common/Photo.astro';
+import { company } from '@/data/company';
+import { href } from '@/utils/url';
+---
+
+<section class="hero relative isolate overflow-hidden bg-mist">
+  <div class="container-site">
+    <div class="py-12 sm:py-16 lg:flex lg:min-h-[37rem] lg:w-[46%] lg:flex-col lg:justify-center">
+      <p class="mb-6 text-sm font-semibold tracking-[0.16em] text-navy uppercase after:mt-3 after:block after:h-1 after:w-12 after:bg-accent">
+        {company.tagline}
+      </p>
+      <h1 class="text-display">
+        Reliable Industrial Materials for
+        <span class="text-primary lg:block xl:whitespace-nowrap">Diverse Applications</span>
+      </h1>
+      <p class="mt-6 max-w-lg text-lead text-muted">
+        A trusted trading and distribution partner for industrial minerals, specialty products,
+        pigments and additives — with dependable supply and technical support.
+      </p>
+      <div class="mt-9 flex flex-col gap-3 min-[26rem]:flex-row sm:gap-4">
+        <Button href={href('/products')} variant="accent">
+          Explore Products
+        </Button>
+        <Button href={href('/about')} variant="outline" arrow={false}>
+          About Candor
+        </Button>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-band" aria-hidden="true"></div>
+    <div class="hero-photo">
+      <Photo
+        src={heroImage}
+        alt="White, blue, yellow and red powders heaped in glass laboratory dishes"
+        widths={[480, 800, 1100, 1692]}
+        sizes="(min-width: 64rem) 57vw, 100vw"
+        class="photo-cover hero-img"
+        priority
+      />
+    </div>
+  </div>
+
+  <svg width="0" height="0" class="absolute" aria-hidden="true">
+    <clipPath id="hero-curve" clipPathUnits="objectBoundingBox">
+      <path d="M.33 0 C.225 .035 .205 .2 .17 .36 L.108 .66 C.078 .81 .06 .95 0 1 L1 1 L1 0 Z"></path>
+    </clipPath>
+  </svg>
+</section>
+
+<style>
+  .hero-visual {
+    position: relative;
+    height: clamp(17rem, 78vw, 30rem);
+  }
+  .hero-band,
+  .hero-photo {
+    position: absolute;
+    inset: 0;
+  }
+  .hero-band {
+    background: var(--color-primary);
+    clip-path: polygon(0 2.5rem, 100% 0, 100% 100%, 0 100%);
+  }
+  .hero-photo {
+    clip-path: polygon(0 3.5rem, 100% 1rem, 100% 100%, 0 100%);
+  }
+  .hero-photo :global(.hero-img) {
+    /* The left edge of this wide file is only meant to sit behind the desktop curve. */
+    width: 109%;
+    max-width: none;
+    margin-left: -9%;
+    object-position: 100% 60%;
+  }
+
+  @media (min-width: 64rem) {
+    .hero-visual {
+      position: absolute;
+      inset: 0 0 0 auto;
+      z-index: -1;
+      /* Tied to the page centre on wide screens, so the curve never reaches the headline. */
+      width: min(57%, calc(50% + 5.5rem));
+      height: auto;
+    }
+    .hero-band {
+      inset-inline: -4.5vw 4.5vw;
+      background: linear-gradient(200deg, var(--color-primary) 35%, #a9cdea 92%);
+      clip-path: url(#hero-curve);
+      animation: band-in 0.9s var(--ease-out-soft) both;
+    }
+    .hero-photo {
+      clip-path: url(#hero-curve);
+    }
+    .hero-photo :global(.hero-img) {
+      width: 100%;
+      margin-left: 0;
+      object-position: 60% 70%;
+    }
+  }
+
+  /* The band slides out from behind the photo; the photo itself paints immediately. */
+  @keyframes band-in {
+    from {
+      transform: translateX(4.5vw);
+    }
+  }
+</style>

@@ -1,0 +1,23 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Button from '@/components/common/Button.astro';
+import { href } from '@/utils/url';
+---
+
+<BaseLayout title="Page not found" description="This page does not exist." noindex>
+  <section class="container-site py-24 lg:py-36">
+    <h1 class="text-display">Page not found</h1>
+    <p class="mt-5 max-w-xl text-lead text-muted">
+      The address may have changed or been typed incorrectly. The product range is a good place to
+      pick up again.
+    </p>
+    <div class="mt-9 flex flex-wrap gap-4">
+      <Button href={href('/products')} variant="accent">
+        Explore Products
+      </Button>
+      <Button href={href('/')} variant="outline" arrow={false}>
+        Go to Home
+      </Button>
+    </div>
+  </section>
+</BaseLayout>

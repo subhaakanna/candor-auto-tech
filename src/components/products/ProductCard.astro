@@ -1,0 +1,123 @@
+---
+/** One product or mineral family in a category listing. Empty fields are not rendered. */
+import { ArrowRight, Mail } from '@lucide/astro';
+import type { Product } from '@/data/products';
+import { enquiryHref, href } from '@/utils/url';
+
+interface Props {
+  product: Product;
+}
+const { product } = Astro.props;
+const { name, type, grades, gradeNote, specs, properties, applications, detail } = product;
+---
+
+<article
+  id={product.slug}
+  class="product border-t border-line py-9 first-of-type:border-t-0 first-of-type:pt-0"
+>
+  <div class="flex flex-wrap items-start justify-between gap-x-8 gap-y-3">
+    <div class="max-w-2xl">
+      <h3 class="text-subtitle">
+        {detail ? (
+          <a href={href(`/products/${product.slug}`)} class="hover:text-primary hover:underline">
+            {name}
+          </a>
+        ) : (
+          name
+        )}
+      </h3>
+      {type && <p class="mt-1 text-muted">{type}</p>}
+    </div>
+    <a
+      href={enquiryHref({ category: product.category, product: name })}
+      class="text-link py-1"
+      aria-label={`Enquire about ${name}`}
+    >
+      <Mail size={17} stroke-width={2.2} aria-hidden="true" />
+      Enquire
+    </a>
+  </div>
+
+  {grades && (
+    <table class="mt-5 w-full border-collapse text-left">
+      <caption class="sr-only">{name} grades</caption>
+      <thead>
+        <tr class="bg-mist text-base text-navy">
+          <th scope="col" class="w-[46%] px-2 py-2.5 font-bold sm:px-4">
+            Grade
+          </th>
+          <th scope="col" class="px-2 py-2.5 font-bold sm:px-4">
+            Brightness, %
+          </th>
+          <th scope="col" class="px-2 py-2.5 font-bold sm:px-4">
+            Micron / mesh size
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {grades.map((grade) => (
+          <tr class="border-b border-line align-top">
+            <th scope="row" class="px-2 py-2.5 font-semibold sm:px-4">
+              {/* Grade codes such as GT-10 must not break at the hyphen. */}
+              {grade.name.split(' ').map((word) => (
+                <Fragment>
+                  <span class="whitespace-nowrap">{word}</span>{' '}
+                </Fragment>
+              ))}
+              {grade.note && (
+                <span class="block text-base font-normal text-muted">{grade.note}</span>
+              )}
+            </th>
+            <td class="px-2 py-2.5 tabular-nums sm:px-4">
+              {grade.brightness ?? <span aria-label="Not listed">–</span>}
+            </td>
+            <td class="px-2 py-2.5 tabular-nums sm:px-4">
+              {grade.size ?? <span aria-label="Not listed">–</span>}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )}
+  {gradeNote && <p class="mt-3 text-muted">{gradeNote}</p>}
+
+  {(specs || properties || applications) && (
+    <dl class="mt-5 grid gap-x-10 gap-y-4 sm:grid-cols-2">
+      {specs?.map((item) => (
+        <div>
+          <dt class="text-base text-muted">{item.label}</dt>
+          <dd class="font-semibold">{item.value}</dd>
+        </div>
+      ))}
+      {properties && (
+        <div class="sm:col-span-2">
+          <dt class="text-base text-muted">Properties</dt>
+          <dd>{properties}</dd>
+        </div>
+      )}
+      {applications && (
+        <div class="sm:col-span-2">
+          <dt class="text-base text-muted">Applications</dt>
+          <dd>{applications.join(', ')}</dd>
+        </div>
+      )}
+    </dl>
+  )}
+
+  {detail && (
+    <a href={href(`/products/${product.slug}`)} class="text-link mt-5 py-1">
+      View {name} details
+      <ArrowRight size={17} stroke-width={2.4} aria-hidden="true" />
+    </a>
+  )}
+</article>
+
+<style>
+  /* Marks the product a visitor arrived at from an industry or search link. */
+  .product:target h3 {
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 4px;
+    text-underline-offset: 0.35em;
+  }
+</style>

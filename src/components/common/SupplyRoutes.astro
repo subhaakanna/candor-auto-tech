@@ -1,0 +1,25 @@
+---
+/** Plain statement of the business model, shared by the homepage and the About page. */
+interface Props {
+  class?: string;
+}
+const routes = [
+  {
+    title: 'Associated manufacturers',
+    text: 'Candor primarily distributes products manufactured by associated companies.',
+  },
+  {
+    title: 'Independent manufacturers',
+    text: 'We can also source and distribute products from independent manufacturers.',
+  },
+];
+---
+
+<dl class:list={['grid gap-6 sm:grid-cols-2 sm:gap-8', Astro.props.class]}>
+  {routes.map((route) => (
+    <div class="border-l-[3px] border-accent pl-5">
+      <dt class="font-heading text-[1.0625rem] font-bold text-navy">{route.title}</dt>
+      <dd class="mt-1.5 text-muted">{route.text}</dd>
+    </div>
+  ))}
+</dl>

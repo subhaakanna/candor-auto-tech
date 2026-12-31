@@ -1,0 +1,39 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'a'> {
+  href: string;
+  variant?: 'accent' | 'navy' | 'outline' | 'outline-light';
+  arrow?: boolean;
+}
+
+const { variant = 'navy', arrow = true, class: className, ...rest } = Astro.props;
+
+// Navy text on the orange accent keeps the label above the 4.5:1 contrast minimum.
+const variants = {
+  accent: 'bg-accent text-navy-deep hover:bg-accent-light',
+  navy: 'bg-navy text-white hover:bg-primary',
+  outline: 'border-2 border-primary/70 text-navy hover:border-primary hover:bg-primary/5',
+  'outline-light': 'border-2 border-white/50 text-white hover:border-white hover:bg-white/10',
+};
+---
+
+<a
+  class:list={[
+    'group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-md px-6 py-3 font-heading text-[0.9375rem] leading-tight font-bold transition-colors duration-200',
+    variants[variant],
+    className,
+  ]}
+  {...rest}
+>
+  <slot />
+  {arrow && (
+    <ArrowRight
+      size={18}
+      stroke-width={2.4}
+      aria-hidden="true"
+      class="shrink-0 transition-transform duration-200 group-hover:translate-x-1"
+    />
+  )}
+</a>

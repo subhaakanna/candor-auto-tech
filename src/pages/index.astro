@@ -1,0 +1,23 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import EnquiryCTA from '@/components/common/EnquiryCTA.astro';
+import AboutPreview from '@/components/home/AboutPreview.astro';
+import CapabilityHighlights from '@/components/home/CapabilityHighlights.astro';
+import HeroSection from '@/components/home/HeroSection.astro';
+import IndustriesPreview from '@/components/home/IndustriesPreview.astro';
+import ProductPortfolio from '@/components/home/ProductPortfolio.astro';
+import SupplyNetwork from '@/components/home/SupplyNetwork.astro';
+---
+
+<BaseLayout
+  title="Candor Auto Technologies | Industrial Minerals, Pigments & Additives"
+  description="Trading and distribution of industrial minerals, specialty products, pigments and additives for paints, plastics, rubber, inks and construction. Based in Chennai, India."
+>
+  <HeroSection />
+  <CapabilityHighlights />
+  <AboutPreview />
+  <ProductPortfolio />
+  <IndustriesPreview />
+  <SupplyNetwork />
+  <EnquiryCTA />
+</BaseLayout>

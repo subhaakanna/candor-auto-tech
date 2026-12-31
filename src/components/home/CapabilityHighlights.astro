@@ -1,0 +1,28 @@
+---
+import { FlaskConical, Handshake, Layers, Truck } from '@lucide/astro';
+
+const capabilities = [
+  { icon: Layers, label: 'Wide Product Range' },
+  { icon: Truck, label: 'Reliable Supply Network' },
+  { icon: FlaskConical, label: 'Technical Assistance' },
+  { icon: Handshake, label: 'Customer-focused Solutions' },
+];
+---
+
+<section aria-label="Capabilities" class="border-b border-line bg-white">
+  <ul class="container-site grid grid-cols-2 gap-x-4 gap-y-8 py-9 lg:grid-cols-4 lg:py-11">
+    {capabilities.map(({ icon: Icon, label }, i) => (
+      <li
+        class:list={[
+          'flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4 lg:justify-center lg:px-4',
+          i > 0 && 'lg:border-l lg:border-line',
+        ]}
+      >
+        <Icon size={36} stroke-width={1.6} aria-hidden="true" class="shrink-0 text-primary" />
+        <span class="max-w-[10.5rem] font-heading text-[1.0625rem] leading-snug font-bold text-navy">
+          {label}
+        </span>
+      </li>
+    ))}
+  </ul>
+</section>

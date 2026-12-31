@@ -1,0 +1,265 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowRight, ChevronDown, Mail, Menu, Phone, X } from '@lucide/astro';
+import logo from '@/assets/images/branding/candor-logo.png';
+import Button from './Button.astro';
+import Photo from './Photo.astro';
+import { company } from '@/data/company';
+import { navigation } from '@/data/navigation';
+import { categories } from '@/data/products';
+import { enquiryHref, href } from '@/utils/url';
+
+const here = Astro.url.pathname.replace(/\/?$/, '/');
+const isCurrent = (path: string) => here === href(path);
+const isActive = (path: string) => (path === '/' ? isCurrent(path) : here.startsWith(href(path)));
+---
+
+<header class="site-header sticky top-0 z-50 bg-white" data-header>
+  <div class="container-site flex h-[4.5rem] items-center justify-between gap-6 lg:h-[5.25rem]">
+    <a href={href('/')} class="shrink-0" aria-label={`${company.name}, home`}>
+      <Image
+        src={logo}
+        alt=""
+        widths={[220, 440, 660]}
+        sizes="220px"
+        quality={90}
+        loading="eager"
+        class="h-12 w-auto xl:h-[3.75rem]"
+      />
+    </a>
+
+    <nav aria-label="Main" class="hidden lg:block">
+      <ul class="flex items-center gap-1 xl:gap-3">
+        {navigation.map((item) => (
+          <li class="nav-item" data-menu={item.hasMenu ? '' : undefined}>
+            <div class="flex items-center">
+              <a
+                href={href(item.path)}
+                aria-current={isCurrent(item.path) ? 'page' : undefined}
+                class:list={['nav-link', isActive(item.path) && 'is-active']}
+              >
+                {item.label}
+              </a>
+              {item.hasMenu && (
+                <button
+                  type="button"
+                  class="-ml-2 grid size-9 place-items-center rounded-md text-navy hover:text-primary"
+                  aria-expanded="false"
+                  aria-controls="products-menu"
+                  aria-label="Show product categories"
+                  data-menu-toggle
+                >
+                  <ChevronDown size={18} stroke-width={2.4} aria-hidden="true" />
+                </button>
+              )}
+            </div>
+
+            {item.hasMenu && (
+              <div id="products-menu" class="mega" data-menu-panel hidden>
+                <div class="container-site py-8">
+                  <ul class="grid grid-cols-3 gap-8">
+                    {categories.map((category) => (
+                      <li>
+                        <a href={href(`/products/${category.slug}`)} class="mega-link group">
+                          <span class="relative block h-24 w-28 shrink-0">
+                            <span class="slant absolute inset-0 rounded-md!">
+                              <span class="slant-media">
+                                <Photo
+                                  src={category.image}
+                                  alt=""
+                                  sizes="150px"
+                                  widths={[180, 320]}
+                                />
+                              </span>
+                            </span>
+                          </span>
+                          <span>
+                            <span class="block font-heading text-[1.0625rem] font-bold text-navy group-hover:text-primary">
+                              {category.name}
+                            </span>
+                            <span class="mt-1 block text-base leading-snug text-muted">
+                              {category.menuText}
+                            </span>
+                          </span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                  <p class="mt-6 border-t border-line pt-5">
+                    <a href={href('/products')} class="text-link">
+                      View the full product range
+                      <ArrowRight size={17} stroke-width={2.4} aria-hidden="true" />
+                    </a>
+                  </p>
+                </div>
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <div class="hidden sm:block">
+        <Button href={enquiryHref()} class="whitespace-nowrap lg:max-xl:[&>svg]:hidden">
+          <Mail size={18} aria-hidden="true" />
+          Product Enquiry
+        </Button>
+      </div>
+      <button
+        type="button"
+        class="grid size-12 place-items-center rounded-md border border-line text-navy lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Open menu"
+        data-mobile-toggle
+      >
+        <Menu size={24} aria-hidden="true" class="icon-open" />
+        <X size={24} aria-hidden="true" class="icon-close" />
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-menu" aria-label="Mobile" class="mobile-menu lg:hidden" data-mobile-panel hidden>
+    <ul class="container-site pt-2 pb-8">
+      {navigation.map((item) => (
+        <li class="border-b border-line">
+          <a
+            href={href(item.path)}
+            aria-current={isCurrent(item.path) ? 'page' : undefined}
+            class:list={[
+              'block py-3.5 font-heading text-lg font-bold',
+              isActive(item.path) ? 'text-primary' : 'text-navy',
+            ]}
+          >
+            {item.label}
+          </a>
+          {item.hasMenu && (
+            <ul class="mb-3 border-l-2 border-accent pl-4">
+              {categories.map((category) => (
+                <li>
+                  <a
+                    href={href(`/products/${category.slug}`)}
+                    aria-current={isCurrent(`/products/${category.slug}`) ? 'page' : undefined}
+                    class="block py-2.5 text-[1.0625rem] font-semibold text-ink"
+                  >
+                    {category.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </li>
+      ))}
+      <li class="mt-6 grid gap-3">
+        <Button href={enquiryHref()} variant="accent">
+          <Mail size={18} aria-hidden="true" />
+          Product Enquiry
+        </Button>
+        <Button href={company.phone.href} variant="outline" arrow={false}>
+          <Phone size={18} aria-hidden="true" />
+          {company.phone.display}
+        </Button>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    box-shadow: 0 1px 0 var(--color-line);
+    transition: box-shadow 0.25s;
+  }
+  .site-header[data-scrolled] {
+    box-shadow: var(--shadow-header);
+  }
+
+  .nav-link {
+    position: relative;
+    display: block;
+    padding: 0.75rem;
+    white-space: nowrap;
+    font-family: var(--font-heading);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--color-navy);
+    transition: color 0.2s;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    inset: auto 0.75rem 0.3rem;
+    height: 3px;
+    background: var(--color-primary);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s var(--ease-out-soft);
+  }
+  .nav-link:hover,
+  .nav-link.is-active {
+    color: var(--color-primary);
+  }
+  .nav-link:hover::after,
+  .nav-link.is-active::after {
+    transform: scaleX(1);
+  }
+
+  .mega {
+    position: absolute;
+    inset: 100% 0 auto;
+    background: #fff;
+    border-top: 1px solid var(--color-line);
+    box-shadow: var(--shadow-menu);
+    animation: menu-in 0.2s var(--ease-out-soft);
+  }
+  /* Bridges the gap between the link and the panel so the pointer can travel across. */
+  .mega::before {
+    content: '';
+    position: absolute;
+    inset: -1.5rem 30% 100%;
+  }
+  .mega-link {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0.5rem;
+    border-radius: var(--radius-md);
+  }
+  [data-menu-toggle] :global(svg) {
+    transition: transform 0.2s;
+  }
+  [data-menu-toggle][aria-expanded='true'] :global(svg) {
+    transform: rotate(180deg);
+  }
+
+  [data-mobile-toggle][aria-expanded='false'] :global(.icon-close),
+  [data-mobile-toggle][aria-expanded='true'] :global(.icon-open) {
+    display: none;
+  }
+  .mobile-menu {
+    position: absolute;
+    inset: 100% 0 auto;
+    max-height: calc(100dvh - 4.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #fff;
+    border-top: 1px solid var(--color-line);
+    box-shadow: var(--shadow-menu);
+    animation: menu-in 0.2s var(--ease-out-soft);
+  }
+  [hidden] {
+    display: none !important;
+  }
+
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+</style>
+
+<script>
+  import { initNavigation } from '@/scripts/navigation';
+  initNavigation();
+</script>

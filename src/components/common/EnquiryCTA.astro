@@ -1,0 +1,65 @@
+---
+import { Mail } from '@lucide/astro';
+import Button from './Button.astro';
+import { enquiryHref } from '@/utils/url';
+import type { CategorySlug } from '@/data/products';
+
+interface Props {
+  title?: string;
+  text?: string;
+  category?: CategorySlug;
+  product?: string;
+}
+const {
+  title = 'Have a Product Requirement?',
+  text = 'Get in touch with our team for product details, technical support or a customised quotation.',
+  category,
+  product,
+} = Astro.props;
+---
+
+<section class="cta relative isolate overflow-hidden bg-navy" aria-labelledby="cta-title">
+  <div class="container-site flex flex-col items-start gap-8 py-14 md:flex-row md:items-center md:justify-between lg:py-20">
+    <div class="max-w-2xl">
+      <h2 id="cta-title" class="text-title text-white">
+        {title}
+      </h2>
+      <p class="mt-3 text-lead text-white/85">{text}</p>
+    </div>
+    <Button href={enquiryHref({ category, product })} variant="accent" class="shrink-0 px-7 py-4">
+      <Mail size={20} aria-hidden="true" />
+      Send a Product Enquiry
+    </Button>
+  </div>
+</section>
+
+<style>
+  .cta::before,
+  .cta::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  .cta::before {
+    background: var(--color-primary);
+    clip-path: polygon(calc(64% + 4.75rem) 0, 100% 0, 100% 100%, 64% 100%);
+  }
+  .cta::after {
+    background: var(--color-accent);
+    clip-path: polygon(
+      calc(64% + 4.75rem) 0,
+      calc(64% + 4.75rem + 5px) 0,
+      calc(64% + 5px) 100%,
+      64% 100%
+    );
+  }
+  @media (max-width: 47.99rem) {
+    .cta::before {
+      clip-path: polygon(0 calc(100% - 0.5rem), 100% calc(100% - 0.5rem), 100% 100%, 0 100%);
+    }
+    .cta::after {
+      display: none;
+    }
+  }
+</style>
