@@ -31,6 +31,10 @@ export interface ProductCategory {
   menuText: string;
   /** Category page introduction */
   intro: string;
+  /** Browser tab and search result title; the company name is added after it */
+  seoTitle: string;
+  /** Search result and sharing text, up to about 150 characters */
+  seoDescription: string;
   /** How Candor supplies this category, as described in the catalogue */
   supply: string;
   image: ImageMetadata;
@@ -51,6 +55,9 @@ export interface Spec {
 
 export interface ProductDetail {
   intro: string;
+  /** As for a category. Without them, the product's name, type and introduction are used. */
+  seoTitle?: string;
+  seoDescription?: string;
   image: ImageMetadata;
   imageAlt: string;
   gallery?: { image: ImageMetadata; alt: string; caption: string }[];
@@ -88,6 +95,9 @@ export const categories: ProductCategory[] = [
     menuText: 'Talc, calcium carbonate, dolomite, silica, kaolin and baryte grades.',
     intro:
       'Talc, calcium carbonate, dolomite, silica, kaolin, baryte and other minerals, listed by grade with brightness and particle size.',
+    seoTitle: 'Industrial Minerals: Talc, Calcite, Silica',
+    seoDescription:
+      'Talc, calcium carbonate, dolomite, silica, china clay, calcined kaolin, baryte and red oxide grades, listed with brightness and micron or mesh size.',
     supply: 'Manufactured by associated companies and distributed by Candor.',
     image: mineralsImage,
     imageAlt: 'Pile of rough white and pale beige mineral stones',
@@ -99,6 +109,9 @@ export const categories: ProductCategory[] = [
     menuText: 'White pigments for TiO₂ reduction, Blankfix, gloss and anti-blocking grades.',
     intro:
       'White pigments for TiO₂ reduction, synthetic barium sulphate, ultrafine kaolin, sub-micron calcium carbonate and functional additives.',
+    seoTitle: 'Specialty Products & White Pigments',
+    seoDescription:
+      'White pigments for TiO2 reduction, Blankfix, ultrafine kaolin, sub-micron calcium carbonate and functional additives for coatings, plastics and rubber.',
     supply: 'Manufactured by associated companies and distributed by Candor.',
     image: specialtyImage,
     imageAlt: 'Fine white powder spilling from a glass jar against a dark blue background',
@@ -111,6 +124,9 @@ export const categories: ProductCategory[] = [
     menuText: 'Chromes, anti-corrosive pigments, zinc oxide, flame retardants and waxes.',
     intro:
       'Chrome, anti-corrosive and fluorescent pigments, zinc oxide, flame retardants, waxes, pigment pastes, carbon black and rheological additives.',
+    seoTitle: 'Pigments & Additives Distributor',
+    seoDescription:
+      'Chrome and anti-corrosive pigments, zinc oxide, flame retardants, waxes, pigment pastes, carbon black and organoclay for paints and plastics.',
     supply: 'Sourced and supplied by Candor as a distributor.',
     image: pigmentsImage,
     imageAlt: 'Metal bowls filled with yellow, red, violet and pink pigment powders',
@@ -440,6 +456,9 @@ export const products: Product[] = [
     detail: {
       intro:
         'ICLAY 21® is based on quaternary ammonium modified hectorite bentonite clay chemistry. It can be used as a pre-gel or added directly as a dry powder.',
+      seoTitle: 'ICLAY 21® Organoclay Additive',
+      seoDescription:
+        'ICLAY 21® organoclay rheological additive for coatings, inks, adhesives and grease, with specifications, dosage, shelf life and packaging.',
       image: iclayPowder,
       imageAlt: 'ICLAY 21 cream white powder on a black dish',
       gallery: [

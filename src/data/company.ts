@@ -18,6 +18,18 @@ export const company = {
   email: 'info@candorauto.in',
 } as const;
 
+/**
+ * Picture shown when a page is shared on WhatsApp, LinkedIn, Facebook or X. These networks keep
+ * their copy by address, so give a changed picture a new file name.
+ */
+export const shareImage = {
+  path: '/social/candor-auto-technologies.jpg',
+  type: 'image/jpeg',
+  width: 1200,
+  height: 630,
+  alt: 'Candor Auto Technologies: Industrial Minerals, Specialty Products, Pigments & Additives. The logo and product range beside white mineral stones and bowls of coloured pigment.',
+} as const;
+
 /** "Business experience" section on the About page. */
 export const leadership = {
   name: 'Ms. Akshitha Ramesh',

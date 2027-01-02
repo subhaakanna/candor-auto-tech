@@ -16,8 +16,20 @@ All files are in `src/assets/images/`. To replace one, save the new file under t
 The ICLAY 21 photos were extracted from the PDF and are small (350 to 620 px wide). Please supply the
 original photographs.
 
-The favicons and `public/og-image.jpg` (the picture shown when a link is shared) are made from the
-supplied logo and the hero image.
+The site icons in `public/` (`favicon.ico`, `favicon-48.png`, `favicon-192.png` and
+`apple-touch-icon.png`) are made from the supplied logo.
+
+## Sharing picture
+
+`public/social/candor-auto-technologies.jpg` (1200 × 630 px) appears when a page is shared on WhatsApp,
+LinkedIn, Facebook or X. It shows the supplied logo, unchanged, and two of the stock photographs listed
+below: `products/industrial-minerals.jpg` and `products/pigments-additives.jpg`.
+
+To replace it, save the new picture under a **new** name and update `shareImage` in
+`src/data/company.ts`. The networks remember pictures by address, so a file saved under the old name can
+keep showing the old picture.
+
+`public/og-image.jpg` is the previous sharing picture. The site no longer uses it, so it can be deleted.
 
 ## Replace first
 

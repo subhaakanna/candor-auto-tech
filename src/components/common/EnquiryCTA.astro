@@ -18,7 +18,11 @@ const {
 } = Astro.props;
 ---
 
-<section class="cta relative isolate overflow-hidden bg-navy" aria-labelledby="cta-title">
+<section
+  class="cta relative isolate overflow-hidden bg-navy"
+  aria-labelledby="cta-title"
+  data-reveal="planes"
+>
   <div class="container-site flex flex-col items-start gap-8 py-14 md:flex-row md:items-center md:justify-between lg:py-20">
     <div class="max-w-2xl">
       <h2 id="cta-title" class="text-title text-white">
@@ -60,6 +64,23 @@ const {
     }
     .cta::after {
       display: none;
+    }
+  }
+
+  /* On scroll the blue plane slides in from the right. The text and button never move. */
+  @media screen and (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
+    .cta[data-reveal-state='pending']::before,
+    .cta[data-reveal-state='pending']::after {
+      translate: 6rem;
+    }
+    .cta[data-reveal-state='shown']::before,
+    .cta[data-reveal-state='shown']::after {
+      animation: plane-in 0.9s var(--ease-out-soft) backwards;
+    }
+  }
+  @keyframes plane-in {
+    from {
+      translate: 6rem;
     }
   }
 </style>

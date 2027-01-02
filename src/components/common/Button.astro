@@ -21,7 +21,7 @@ const variants = {
 
 <a
   class:list={[
-    'group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-md px-6 py-3 font-heading text-[0.9375rem] leading-tight font-bold transition-colors duration-200',
+    'group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-md px-6 py-3 font-heading text-[0.9375rem] leading-tight font-bold transition duration-200 active:translate-y-px',
     variants[variant],
     className,
   ]}
@@ -33,7 +33,7 @@ const variants = {
       size={18}
       stroke-width={2.4}
       aria-hidden="true"
-      class="shrink-0 transition-transform duration-200 group-hover:translate-x-1"
+      class="shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-focus-visible:translate-x-1"
     />
   )}
 </a>

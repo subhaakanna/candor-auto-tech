@@ -15,7 +15,7 @@ const routes = [
 ];
 ---
 
-<dl class:list={['grid gap-6 sm:grid-cols-2 sm:gap-8', Astro.props.class]}>
+<dl class:list={['grid gap-6 sm:grid-cols-2 sm:gap-8', Astro.props.class]} data-reveal>
   {routes.map((route) => (
     <div class="border-l-[3px] border-accent pl-5">
       <dt class="font-heading text-[1.0625rem] font-bold text-navy">{route.title}</dt>

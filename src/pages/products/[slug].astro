@@ -6,6 +6,7 @@ import EnquiryCTA from '@/components/common/EnquiryCTA.astro';
 import PageHero from '@/components/common/PageHero.astro';
 import ProductDetails from '@/components/products/ProductDetails.astro';
 import { getCategory, products, type Product } from '@/data/products';
+import { productSchema } from '@/utils/schema';
 
 export const getStaticPaths = (() =>
   products
@@ -19,26 +20,31 @@ interface Props {
   product: Product;
 }
 const { product } = Astro.props;
+const { name, type } = product;
+const detail = product.detail!;
 const category = getCategory(product.category);
 ---
 
 <BaseLayout
-  title={product.type ? `${product.name} ${product.type}` : product.name}
-  description={product.detail!.intro}
+  title={detail.seoTitle ?? (type ? `${name} ${type}` : name)}
+  description={detail.seoDescription ?? detail.intro}
+  schema={[productSchema(product)]}
 >
   <PageHero
-    title={product.name}
-    intro={product.detail!.intro}
+    title={name}
+    intro={detail.intro}
     crumbs={[
       { label: 'Products', path: '/products' },
       { label: category.name, path: `/products/${category.slug}` },
-      { label: product.name },
+      { label: name },
     ]}
-  />
+  >
+    {type && <p class="mt-6 max-w-xl border-l-[3px] border-accent pl-4 text-white/85">{type}</p>}
+  </PageHero>
   <ProductDetails product={product} />
   <EnquiryCTA
-    title={`Need ${product.name} for your formulation?`}
+    title={`Need ${name} for your formulation?`}
     category={product.category}
-    product={product.name}
+    product={name}
   />
 </BaseLayout>

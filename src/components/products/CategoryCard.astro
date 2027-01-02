@@ -11,30 +11,34 @@ interface Props {
 const { category, headingLevel: Heading = 'h3' } = Astro.props;
 ---
 
-<article class="slant card group relative flex w-full flex-col bg-white">
-  <div class="relative aspect-[16/11] overflow-hidden md:aspect-[4/3]">
-    <div class="slant-media">
-      <Photo
-        src={category.image}
-        alt={category.imageAlt}
-        sizes="(min-width: 80rem) 480px, (min-width: 48rem) 40vw, 100vw"
-        class="photo-cover card-img"
-      />
+{/* The outer box stays still and the plate inside it lifts, so a card cannot slip out from under
+   the pointer. */}
+<article class="slant card group relative flex w-full">
+  <div class="card-plate flex w-full flex-col bg-white">
+    <div class="relative aspect-[16/11] overflow-hidden md:aspect-[4/3]">
+      <div class="slant-media">
+        <Photo
+          src={category.image}
+          alt={category.imageAlt}
+          sizes="(min-width: 80rem) 480px, (min-width: 48rem) 40vw, 100vw"
+          class="photo-cover card-img"
+        />
+      </div>
     </div>
-  </div>
-  <div class="slant-body flex grow flex-col px-6 pt-6 pb-7 md:px-8 lg:px-10 lg:pt-7 lg:pb-8">
-    <Heading class="text-subtitle">
-      <a href={href(`/products/${category.slug}`)} class="card-link">
-        {category.name}
-      </a>
-    </Heading>
-    <p class="mt-2.5 mb-6 text-muted">{category.summary}</p>
-    <span class="mt-auto flex items-center gap-3 font-heading text-[0.9375rem] font-bold text-primary">
-      Explore
-      <span class="grid size-10 place-items-center rounded-full bg-primary text-white transition-colors duration-200 group-hover:bg-accent group-hover:text-navy-deep">
-        <ArrowRight size={18} stroke-width={2.4} aria-hidden="true" />
+    <div class="slant-body flex grow flex-col px-6 pt-6 pb-7 md:px-8 lg:px-10 lg:pt-7 lg:pb-8">
+      <Heading class="text-subtitle">
+        <a href={href(`/products/${category.slug}`)} class="card-link">
+          {category.name}
+        </a>
+      </Heading>
+      <p class="mt-2.5 mb-6 text-muted">{category.summary}</p>
+      <span class="mt-auto flex items-center gap-3 font-heading text-[0.9375rem] font-bold text-primary">
+        Explore
+        <span class="grid size-10 place-items-center rounded-full bg-primary text-white transition duration-200 group-focus-within:translate-x-1 group-focus-within:bg-accent group-focus-within:text-navy-deep group-hover:translate-x-1 group-hover:bg-accent group-hover:text-navy-deep">
+          <ArrowRight size={18} stroke-width={2.4} aria-hidden="true" />
+        </span>
       </span>
-    </span>
+    </div>
   </div>
 </article>
 
@@ -47,22 +51,42 @@ const { category, headingLevel: Heading = 'h3' } = Astro.props;
   .slant-body {
     transform: skewX(var(--lean));
   }
+  .card {
+    overflow: visible;
+  }
+  .card-plate {
+    overflow: hidden;
+    border-radius: inherit;
+    transition:
+      translate 0.35s var(--ease-out-soft),
+      box-shadow 0.35s var(--ease-out-soft);
+  }
   .card :global(.card-img) {
     transition: transform 0.6s var(--ease-out-soft);
   }
-  .card:hover :global(.card-img) {
-    transform: scale(1.05);
+  @media (hover: hover) {
+    .card:hover .card-plate {
+      translate: 0 -0.375rem;
+      box-shadow: var(--shadow-card);
+    }
+    .card:hover :global(.card-img) {
+      transform: scale(1.05);
+    }
   }
-  /* The heading link covers the whole card, so there is one link and one large target. */
+  /* The heading link covers the whole card, photo included, so there is one link and one large
+     target. It is measured from the text block, hence the overlap; the plate trims the excess. */
   .card-link::after {
     content: '';
     position: absolute;
-    inset: 0;
+    inset: -40rem -5rem 0;
     z-index: 1;
   }
-  .card:focus-within {
-    outline: 3px solid var(--color-accent);
+  .card:focus-within .card-plate {
+    outline: 3px solid var(--focus-ring);
     outline-offset: 4px;
+  }
+  .card:focus-within :global(.card-img) {
+    transform: scale(1.05);
   }
   .card-link:focus-visible {
     outline: none;

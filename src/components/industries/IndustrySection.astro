@@ -7,8 +7,10 @@ import { enquiryHref, href } from '@/utils/url';
 
 interface Props {
   industry: Industry;
+  /** For the first section, whose photo can be on screen as the page opens. */
+  priority?: boolean;
 }
-const { industry } = Astro.props;
+const { industry, priority } = Astro.props;
 
 const related = productsFor(industry.slug);
 const groups = categories
@@ -24,18 +26,22 @@ const groups = categories
   aria-labelledby={`${industry.slug}-title`}
   class="grid gap-8 lg:grid-cols-[1fr_1.3fr] lg:gap-16"
 >
-  <div class="relative h-64 sm:h-80 lg:mx-6 lg:h-auto lg:max-h-[27rem] lg:min-h-[23rem]">
+  <div
+    class="relative h-64 sm:h-80 lg:mx-6 lg:h-auto lg:max-h-[27rem] lg:min-h-[23rem]"
+    data-reveal="photo"
+  >
     <div class="slant absolute inset-0">
       <div class="slant-media">
         <Photo
           src={industry.image}
           alt={industry.imageAlt}
           sizes="(min-width: 64rem) 600px, 100vw"
+          priority={priority}
         />
       </div>
     </div>
   </div>
-  <div class="lg:py-3">
+  <div class="lg:py-3" data-reveal>
     <h2 id={`${industry.slug}-title`} class="text-title">
       {industry.name}
     </h2>

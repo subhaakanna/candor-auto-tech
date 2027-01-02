@@ -68,12 +68,16 @@ const { name, type, grades, gradeNote, specs, properties, applications, detail }
                 <span class="block text-base font-normal text-muted">{grade.note}</span>
               )}
             </th>
-            <td class="px-2 py-2.5 tabular-nums sm:px-4">
-              {grade.brightness ?? <span aria-label="Not listed">–</span>}
-            </td>
-            <td class="px-2 py-2.5 tabular-nums sm:px-4">
-              {grade.size ?? <span aria-label="Not listed">–</span>}
-            </td>
+            {[grade.brightness, grade.size].map((value) => (
+              <td class="px-2 py-2.5 tabular-nums sm:px-4">
+                {value ?? (
+                  <Fragment>
+                    <span aria-hidden="true">–</span>
+                    <span class="sr-only">Not listed</span>
+                  </Fragment>
+                )}
+              </td>
+            ))}
           </tr>
         ))}
       </tbody>

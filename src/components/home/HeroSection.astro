@@ -9,22 +9,32 @@ import { href } from '@/utils/url';
 <section class="hero relative isolate overflow-hidden bg-mist">
   <div class="container-site">
     <div class="py-12 sm:py-16 lg:flex lg:min-h-[37rem] lg:w-[46%] lg:flex-col lg:justify-center">
-      <p class="mb-6 text-sm font-semibold tracking-[0.16em] text-navy uppercase after:mt-3 after:block after:h-1 after:w-12 after:bg-accent">
+      <p class="hero-step mb-6 text-sm font-semibold tracking-[0.16em] text-navy uppercase after:mt-3 after:block after:h-1 after:w-12 after:bg-accent">
         {company.tagline}
       </p>
       <h1 class="text-display">
-        Reliable Industrial Materials for
-        <span class="text-primary lg:block xl:whitespace-nowrap">Diverse Applications</span>
+        <span class="hero-step lg:block" style="--step: 1">
+          Reliable Industrial Materials for
+        </span>
+        <span class="hero-step text-primary lg:block xl:whitespace-nowrap" style="--step: 2">
+          Diverse Applications
+        </span>
       </h1>
-      <p class="mt-6 max-w-lg text-lead text-muted">
+      <p class="hero-step mt-6 max-w-lg text-lead text-muted" style="--step: 3">
         A trusted trading and distribution partner for industrial minerals, specialty products,
         pigments and additives — with dependable supply and technical support.
       </p>
       <div class="mt-9 flex flex-col gap-3 min-[26rem]:flex-row sm:gap-4">
-        <Button href={href('/products')} variant="accent">
+        <Button href={href('/products')} variant="accent" class="hero-step" style="--step: 4">
           Explore Products
         </Button>
-        <Button href={href('/about')} variant="outline" arrow={false}>
+        <Button
+          href={href('/about')}
+          variant="outline"
+          arrow={false}
+          class="hero-step"
+          style="--step: 5"
+        >
           About Candor
         </Button>
       </div>
@@ -102,7 +112,18 @@ import { href } from '@/utils/url';
     }
   }
 
-  /* The band slides out from behind the photo; the photo itself paints immediately. */
+  /* The text arrives in reading order. The photo paints at full strength straight away and only
+     settles in size, so the largest image on the page is never held back. */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .hero :global(.hero-step) {
+      animation: rise-in 0.7s var(--ease-out-soft) calc(var(--step, 0) * 80ms) backwards;
+    }
+    .hero-photo :global(.hero-img) {
+      animation: settle 1.6s var(--ease-out-soft) backwards;
+    }
+  }
+
+  /* The band slides out from behind the photo. */
   @keyframes band-in {
     from {
       transform: translateX(4.5vw);

@@ -11,8 +11,8 @@ import { associatedFacilities, leadership, strengths, visionMission } from '@/da
 ---
 
 <BaseLayout
-  title="About Us"
-  description="Candor Auto Technologies is a Chennai-based trading and distribution company for industrial minerals, specialty products, pigments and additives."
+  title="About Candor Auto Technologies | Industrial Products Trading"
+  description="How Candor works: a Chennai trading and distribution company supplying industrial materials from associated and independent manufacturers."
 >
   <PageHero
     title="About Candor Auto Technologies"
@@ -25,7 +25,7 @@ import { associatedFacilities, leadership, strengths, visionMission } from '@/da
   <section class="section">
     <div class="container-site grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
       <SectionHeading title="Industrial materials from one point of contact" />
-      <div class="grid gap-5 text-lead text-muted">
+      <div class="grid gap-5 text-lead text-muted" data-reveal>
         <p>
           Candor supplies industrial additives, minerals and extenders to the paint, plastic,
           rubber, ink, pigment, epoxy insulator, construction chemical, and adhesive and sealant
@@ -42,10 +42,10 @@ import { associatedFacilities, leadership, strengths, visionMission } from '@/da
 
   <section class="bg-navy text-white" aria-labelledby="experience-title">
     <div class="container-site grid gap-8 py-16 lg:grid-cols-[1fr_1.9fr] lg:gap-20 lg:py-20">
-      <h2 id="experience-title" class="text-title text-white">
+      <h2 id="experience-title" class="text-title text-white" data-reveal>
         Business experience
       </h2>
-      <figure>
+      <figure data-reveal>
         <blockquote>
           <p class="font-heading text-subtitle leading-snug font-semibold">
             {leadership.statement}
@@ -64,7 +64,7 @@ import { associatedFacilities, leadership, strengths, visionMission } from '@/da
           text="Candor is not a manufacturer. We bring products to market through two routes."
         />
         <SupplyRoutes class="mt-8" />
-        <div class="mt-10 border-t border-line pt-7">
+        <div class="mt-10 border-t border-line pt-7" data-reveal>
           <h3 class="text-lg">Where our associated companies manufacture</h3>
           <ul class="mt-4 grid gap-5 sm:grid-cols-2 sm:gap-8">
             {associatedFacilities.map((facility) => (
@@ -80,7 +80,7 @@ import { associatedFacilities, leadership, strengths, visionMission } from '@/da
           </p>
         </div>
       </div>
-      <figure>
+      <figure data-reveal="photo">
         <div class="relative h-72 sm:h-96 lg:mx-6 lg:h-[30rem]">
           <div class="slant absolute inset-0">
             <div class="slant-media">
@@ -104,7 +104,7 @@ import { associatedFacilities, leadership, strengths, visionMission } from '@/da
       <SectionHeading title="What customers rely on us for" />
       <dl class="grid gap-x-12 gap-y-9 sm:grid-cols-2">
         {strengths.map((item) => (
-          <div>
+          <div data-reveal>
             <dt class="font-heading text-lg leading-snug font-bold text-navy">{item.title}</dt>
             <dd class="mt-2 text-muted">{item.text}</dd>
           </div>

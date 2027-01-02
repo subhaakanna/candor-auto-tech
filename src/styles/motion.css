@@ -1,0 +1,37 @@
+/* Shared entrance motion. Scroll reveals are started by src/scripts/reveal.ts.
+   Everything sits inside this query, so print and reduced motion get the finished page.
+   Movement uses `opacity`, `translate` and `scale` only: these never shift the layout, and they
+   leave `transform` free for the slanted frames and hover effects. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 var(--rise, 1rem);
+  }
+}
+
+/* A photo settles into its frame. */
+@keyframes settle {
+  from {
+    scale: var(--zoom, 1.04);
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-reveal-state='pending']:not([data-reveal='planes']) {
+    opacity: 0;
+  }
+  [data-reveal-state='shown']:not([data-reveal='planes']) {
+    animation: rise-in 0.7s var(--ease-out-soft) var(--reveal-delay, 0s) backwards;
+  }
+  [data-reveal='photo'][data-reveal-state='shown'] img {
+    animation: settle 1.2s var(--ease-out-soft) var(--reveal-delay, 0s) backwards;
+  }
+}
+
+/* Phones keep the smaller defaults above. */
+@media (min-width: 48rem) {
+  :root {
+    --rise: 1.5rem;
+    --zoom: 1.07;
+  }
+}

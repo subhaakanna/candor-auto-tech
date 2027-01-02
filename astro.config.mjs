@@ -22,7 +22,11 @@ export default defineConfig({
   // Keep the spaces between inline elements (the default setting removes them at line breaks).
   compressHTML: true,
   integrations: [sitemap({ filter: (page) => !page.includes('/404') })],
-  vite: { plugins: [tailwindcss()] },
+  vite: {
+    plugins: [tailwindcss()],
+    // Styles used by a single page go into that page when small, so they cost no extra request.
+    build: { assetsInlineLimit: 8192 },
+  },
   // Google Fonts are downloaded at build time and served from this site.
   fonts: [
     {

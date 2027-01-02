@@ -13,7 +13,7 @@ import { categories } from '@/data/products';
     />
     <ul class="mt-12 grid gap-6 md:grid-cols-3 md:gap-5 md:px-4 lg:mt-14 lg:gap-7 lg:px-6">
       {categories.map((category) => (
-        <li class="flex">
+        <li class="flex" data-reveal="photo">
           <CategoryCard category={category} />
         </li>
       ))}

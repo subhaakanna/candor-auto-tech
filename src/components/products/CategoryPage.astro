@@ -13,7 +13,7 @@ interface Props {
 const category = getCategory(Astro.props.slug);
 ---
 
-<BaseLayout title={category.name} description={category.intro}>
+<BaseLayout title={category.seoTitle} description={category.seoDescription}>
   <PageHero
     title={category.name}
     intro={category.intro}

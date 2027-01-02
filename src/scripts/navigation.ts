@@ -1,14 +1,20 @@
-/** Header behaviour: scroll shadow, Products mega menu and the mobile menu. */
+/** Header behaviour: change on scroll, Products mega menu and the mobile menu. */
 export function initNavigation() {
   const header = document.querySelector<HTMLElement>('[data-header]');
   if (!header) return;
 
-  const onScroll = () => header.toggleAttribute('data-scrolled', window.scrollY > 8);
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
-
+  initScrolledState(header);
   initMegaMenu(header);
   initMobileMenu(header);
+}
+
+/** Reacts only when the page leaves or returns to the top, not on every scroll event. */
+function initScrolledState(header: HTMLElement) {
+  const pageTop = document.querySelector('[data-page-top]');
+  if (!pageTop || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver((entries) => {
+    header.toggleAttribute('data-scrolled', !entries[entries.length - 1]?.isIntersecting);
+  }).observe(pageTop);
 }
 
 function initMegaMenu(header: HTMLElement) {

@@ -23,15 +23,17 @@ The first build encodes every image and takes about a minute. Later builds reuse
 
 ## Where to change things
 
-| To change                                 | Edit                                        |
-| ----------------------------------------- | ------------------------------------------- |
-| Address, phone, email, company statements | `src/data/company.ts`                       |
-| Products, grades, specifications          | `src/data/products.ts`                      |
-| Industry introductions and photos         | `src/data/industries.ts`                    |
-| Main menu                                 | `src/data/navigation.ts`                    |
-| Colours, fonts, type sizes                | `src/styles/tokens.css`                     |
-| Images                                    | `src/assets/images/` (see `docs/IMAGES.md`) |
-| How enquiries are delivered               | `src/scripts/enquiry-transport.ts`          |
+| To change                                 | Edit                                          |
+| ----------------------------------------- | --------------------------------------------- |
+| Address, phone, email, company statements | `src/data/company.ts`                         |
+| Products, grades, specifications          | `src/data/products.ts`                        |
+| Industry introductions and photos         | `src/data/industries.ts`                      |
+| Main menu                                 | `src/data/navigation.ts`                      |
+| Page titles and search descriptions       | See [Search and sharing](#search-and-sharing) |
+| Colours, fonts, type sizes                | `src/styles/tokens.css`                       |
+| Animations                                | See [Animations](#animations)                 |
+| Images                                    | `src/assets/images/` (see `docs/IMAGES.md`)   |
+| How enquiries are delivered               | `src/scripts/enquiry-transport.ts`            |
 
 ### Add or update a product
 
@@ -52,6 +54,25 @@ on the About page.
 Save the new file over the old one, with the same name, in `src/assets/images/`. Any large JPG or PNG
 works: the build creates the resized AVIF and WebP versions. Update the matching alt text if the
 subject changes.
+
+## Search and sharing
+
+- **Titles and descriptions.** Each file in `src/pages/` sets its own. Categories and products use
+  `seoTitle` and `seoDescription` in `src/data/products.ts`. Keep every one unique, with titles up to
+  about 45 characters (the company name is added) and descriptions up to about 150.
+- **Sharing picture.** One picture serves every page: `shareImage` in `src/data/company.ts`. Give a
+  changed picture a new file name (see `docs/IMAGES.md`).
+- **Structured data.** `src/utils/schema.ts` describes the company, the website and the ICLAY 21® page to
+  search engines, using the same data files as the pages. Add only facts that can be proven.
+- **Sitemap.** `/sitemap.xml` is rebuilt with every build. Submit it once in Google Search Console after
+  the site goes live.
+
+## Animations
+
+Add `data-reveal` to an element to fade it up as it scrolls into view, or `data-reveal="photo"` to also
+settle the photo inside it. The movement is in `src/styles/motion.css` and the trigger in
+`src/scripts/reveal.ts`. Everything stays visible without JavaScript, in print, and for visitors who ask
+their device for reduced motion. Anything already on screen when the page opens is left still.
 
 ## Enquiry form
 
@@ -107,10 +128,10 @@ src/
   data/             All company, product, industry and menu content
   layouts/          Page shell and metadata
   pages/            One file per route
-  scripts/          Menu, form behaviour, enquiry delivery
-  styles/           Design tokens and global styles
-  utils/            Link helpers that respect the base path
-public/             Favicons and social sharing image
-docs/               Image credits and the list of images to replace
+  scripts/          Menu, scroll reveals, form behaviour, enquiry delivery
+  styles/           Design tokens, global styles and animations
+  utils/            Link helpers that respect the base path, structured data
+public/             Site icons and the sharing picture
+docs/               Image credits, images to replace, image licence audit
 references/         Supplied logo, catalogue and homepage reference
 ```

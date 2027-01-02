@@ -10,6 +10,9 @@ export function href(path: string): string {
   return `${BASE}${slashed}${suffix}`;
 }
 
+/** Full address with the domain, for sharing tags, structured data and the sitemap. */
+export const absoluteUrl = (path: string) => new URL(href(path), import.meta.env.SITE).href;
+
 /** Contact page link that pre-selects a category and/or product in the enquiry form. */
 export function enquiryHref(
   options: { category?: CategorySlug; product?: string; industry?: string } = {},

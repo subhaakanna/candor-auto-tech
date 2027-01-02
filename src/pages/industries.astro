@@ -8,8 +8,8 @@ import { industries } from '@/data/industries';
 ---
 
 <BaseLayout
-  title="Industries"
-  description="Industrial minerals, pigments and additives for paints and coatings, plastics, rubber, inks, construction and other industrial uses, with related products for each."
+  title="Minerals & Pigments by Industry"
+  description="Minerals, pigments and additives for paints and coatings, plastics, rubber, inks, epoxy grouts, construction chemicals, adhesives and sealants."
 >
   <PageHero
     title="Industries We Serve"
@@ -20,8 +20,8 @@ import { industries } from '@/data/industries';
   />
   <div class="section">
     <div class="container-site grid gap-20 lg:gap-28">
-      {industries.map((industry) => (
-        <IndustrySection industry={industry} />
+      {industries.map((industry, i) => (
+        <IndustrySection industry={industry} priority={i === 0} />
       ))}
     </div>
   </div>

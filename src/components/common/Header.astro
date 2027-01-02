@@ -14,14 +14,18 @@ const isCurrent = (path: string) => here === href(path);
 const isActive = (path: string) => (path === '/' ? isCurrent(path) : here.startsWith(href(path)));
 ---
 
-<header class="site-header sticky top-0 z-50 bg-white" data-header>
+{/* Leaves the screen as soon as the page is scrolled, which is what tells the header to change. */}
+<div class="absolute top-0 h-2 w-px" aria-hidden="true" data-page-top></div>
+
+<header class="site-header sticky top-0 z-50" data-header>
   <div class="container-site flex h-[4.5rem] items-center justify-between gap-6 lg:h-[5.25rem]">
     <a href={href('/')} class="shrink-0" aria-label={`${company.name}, home`}>
       <Image
         src={logo}
-        alt=""
-        widths={[220, 440, 660]}
-        sizes="220px"
+        alt={company.name}
+        widths={[184, 220, 357, 440, 523]}
+        sizes="(min-width: 80rem) 217px, 174px"
+        format="png"
         quality={90}
         loading="eager"
         class="h-12 w-auto xl:h-[3.75rem]"
@@ -69,12 +73,13 @@ const isActive = (path: string) => (path === '/' ? isCurrent(path) : here.starts
                                   alt=""
                                   sizes="150px"
                                   widths={[180, 320]}
+                                  class="photo-cover mega-img"
                                 />
                               </span>
                             </span>
                           </span>
                           <span>
-                            <span class="block font-heading text-[1.0625rem] font-bold text-navy group-hover:text-primary">
+                            <span class="block font-heading text-[1.0625rem] font-bold text-navy transition-colors duration-200 group-hover:text-primary">
                               {category.name}
                             </span>
                             <span class="mt-1 block text-base leading-snug text-muted">
@@ -167,11 +172,20 @@ const isActive = (path: string) => (path === '/' ? isCurrent(path) : here.starts
 
 <style>
   .site-header {
+    background: #fff;
     box-shadow: 0 1px 0 var(--color-line);
-    transition: box-shadow 0.25s;
+    transition:
+      background-color 0.35s,
+      box-shadow 0.35s;
   }
+  /* No backdrop blur here: it makes Chrome on Windows redraw all page text with coarser smoothing. */
   .site-header[data-scrolled] {
+    background: var(--color-header-scrolled);
     box-shadow: var(--shadow-header);
+  }
+  /* White again while a menu is open, so header and menu read as one panel. */
+  .site-header:has([data-menu-panel]:not([hidden]), [data-mobile-panel]:not([hidden])) {
+    background: #fff;
   }
 
   .nav-link {
@@ -200,6 +214,7 @@ const isActive = (path: string) => (path === '/' ? isCurrent(path) : here.starts
     color: var(--color-primary);
   }
   .nav-link:hover::after,
+  .nav-link:focus-visible::after,
   .nav-link.is-active::after {
     transform: scaleX(1);
   }
@@ -210,7 +225,6 @@ const isActive = (path: string) => (path === '/' ? isCurrent(path) : here.starts
     background: #fff;
     border-top: 1px solid var(--color-line);
     box-shadow: var(--shadow-menu);
-    animation: menu-in 0.2s var(--ease-out-soft);
   }
   /* Bridges the gap between the link and the panel so the pointer can travel across. */
   .mega::before {
@@ -225,16 +239,33 @@ const isActive = (path: string) => (path === '/' ? isCurrent(path) : here.starts
     padding: 0.5rem;
     border-radius: var(--radius-md);
   }
+  .mega-link :global(.mega-img) {
+    transition: transform 0.5s var(--ease-out-soft);
+  }
+  .mega-link:hover :global(.mega-img) {
+    transform: scale(1.06);
+  }
   [data-menu-toggle] :global(svg) {
-    transition: transform 0.2s;
+    transition: transform 0.25s var(--ease-out-soft);
   }
   [data-menu-toggle][aria-expanded='true'] :global(svg) {
     transform: rotate(180deg);
   }
 
-  [data-mobile-toggle][aria-expanded='false'] :global(.icon-close),
+  /* Both icons share one grid cell and turn into each other. */
+  [data-mobile-toggle] :global(svg) {
+    grid-area: 1 / 1;
+    transition:
+      opacity 0.2s,
+      rotate 0.25s var(--ease-out-soft);
+  }
+  [data-mobile-toggle][aria-expanded='false'] :global(.icon-close) {
+    opacity: 0;
+    rotate: -90deg;
+  }
   [data-mobile-toggle][aria-expanded='true'] :global(.icon-open) {
-    display: none;
+    opacity: 0;
+    rotate: 90deg;
   }
   .mobile-menu {
     position: absolute;
@@ -245,16 +276,28 @@ const isActive = (path: string) => (path === '/' ? isCurrent(path) : here.starts
     background: #fff;
     border-top: 1px solid var(--color-line);
     box-shadow: var(--shadow-menu);
-    animation: menu-in 0.2s var(--ease-out-soft);
-  }
-  [hidden] {
-    display: none !important;
   }
 
-  @keyframes menu-in {
-    from {
+  /* Both menus fade and slide open and closed. The script only toggles `hidden`: a closed menu is
+     still `display: none`, and a browser without these features switches at once. */
+  .mega,
+  .mobile-menu {
+    transition:
+      opacity 0.22s var(--ease-out-soft),
+      translate 0.22s var(--ease-out-soft),
+      display 0.22s allow-discrete;
+  }
+  .mega[hidden],
+  .mobile-menu[hidden] {
+    opacity: 0;
+    translate: 0 -0.5rem;
+    pointer-events: none;
+  }
+  @starting-style {
+    .mega:not([hidden]),
+    .mobile-menu:not([hidden]) {
       opacity: 0;
-      transform: translateY(-6px);
+      translate: 0 -0.5rem;
     }
   }
 </style>

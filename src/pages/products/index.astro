@@ -12,8 +12,8 @@ const featured = products.filter((p) => p.detail);
 ---
 
 <BaseLayout
-  title="Products"
-  description="Industrial minerals, specialty products, pigments and additives supplied by Candor Auto Technologies. Browse grades by category and send a product enquiry."
+  title="Mineral, Pigment & Additive Products"
+  description="Browse industrial minerals, specialty products, pigments and additives by grade, with brightness, particle size and applications, then send an enquiry."
 >
   <PageHero
     title="Products"
@@ -27,7 +27,7 @@ const featured = products.filter((p) => p.detail);
     <ul class="container-site grid gap-16 lg:gap-24">
       {categories.map((category) => (
         <li class="grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-16">
-          <div class="relative h-64 sm:h-80 lg:mx-6 lg:h-[23rem]">
+          <div class="relative h-64 sm:h-80 lg:mx-6 lg:h-[23rem]" data-reveal="photo">
             <div class="slant absolute inset-0">
               <div class="slant-media">
                 <Photo
@@ -38,7 +38,7 @@ const featured = products.filter((p) => p.detail);
               </div>
             </div>
           </div>
-          <div>
+          <div data-reveal>
             <h2 class="text-title">{category.name}</h2>
             <p class="mt-3 text-lead text-muted">{category.intro}</p>
             <ul class="mt-6 grid gap-x-8 border-t border-line sm:grid-cols-2">
@@ -65,15 +65,15 @@ const featured = products.filter((p) => p.detail);
   {featured.map((product) => (
     <section class="section bg-mist">
       <div class="container-site grid gap-10 md:grid-cols-[1.2fr_1fr] md:items-center lg:gap-20">
-        <div>
+        <div data-reveal>
           <h2 class="text-title">{product.name}</h2>
           <p class="mt-1 text-lead font-semibold text-primary">{product.type}</p>
           <p class="mt-4 max-w-xl text-lead text-muted">{product.detail!.intro}</p>
           <Button href={href(productPath(product))} variant="outline" class="mt-7">
-            View product details
+            View {product.name} details
           </Button>
         </div>
-        <div class="overflow-hidden rounded-lg">
+        <div class="overflow-hidden rounded-lg" data-reveal="photo">
           <Photo
             src={product.detail!.image}
             alt={product.detail!.imageAlt}

@@ -10,7 +10,7 @@ const { title, eyebrow, text, align = 'left', tone = 'dark' } = Astro.props;
 const light = tone === 'light';
 ---
 
-<div class:list={['max-w-3xl', align === 'center' && 'mx-auto text-center']}>
+<div class:list={['max-w-3xl', align === 'center' && 'mx-auto text-center']} data-reveal>
   {eyebrow && (
     <p
       class:list={[

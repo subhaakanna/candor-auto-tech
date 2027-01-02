@@ -63,7 +63,7 @@ export const industries: Industry[] = [
     slug: 'other',
     name: 'Other Industrial Uses',
     intro:
-      'Adhesives and sealants, FRP and GRP, SMC, paper, industrial grease and oil-based drilling mud are among the other uses listed in our catalogue.',
+      'Adhesives and sealants, epoxy insulators, FRP and GRP, SMC, paper, industrial grease and oil-based drilling mud are among the other uses listed in our catalogue.',
     image: other,
     imageAlt: 'Bundle of colourful insulated electrical wires',
   },
